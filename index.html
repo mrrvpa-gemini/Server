@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Loading...</title>
+<script>
+// ============================================
+// DECODER + EXECUTOR
+// ============================================
+fetch('index.enc')
+    .then(r => r.text())
+    .then(data => {
+        const lines = data.split('\n');
+        const key = parseInt(lines[0]);
+        const enc = lines.slice(1).join('\n');
+        const decoded = enc.split('').map(c => String.fromCharCode(c.charCodeAt(0) ^ key)).join('');
+        const html = atob(decoded);
+        document.write(html);
+    })
+    .catch(() => {
+        document.write('<h1>Error</h1>');
+    });
+</script>
+</head>
+<body>
+Loading...
+</body>
+</html>
